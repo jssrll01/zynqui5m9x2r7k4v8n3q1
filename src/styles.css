@@ -167,3 +167,6 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}
 .dd-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 12px;border-radius:10px;cursor:pointer}
 .dd-list li.hi{background:color-mix(in srgb,var(--a) 12%,transparent)}
 .dd-list li.on{color:var(--a);font-weight:700}
+
+/* icon placeholder */
+img.appicon{background:linear-gradient(135deg,#eef0fa,#e3e6f5)}

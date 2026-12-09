@@ -5,12 +5,22 @@ import { supabase } from '../supabase';
 import { AppRow, Empty, Skeleton } from '../ui';
 import { clean, when } from '../lib';
 
+const CK = 'zq_apps_v1';
+const readCache = () => { try { const j = JSON.parse(localStorage.getItem(CK) || 'null'); return Array.isArray(j) ? j : null; } catch (e) { return null; } };
+const prefetch = (list) => list.forEach((a) => { if (a.logo_url && /^(https:\/\/|\/logos\/|\/icons\/)/i.test(a.logo_url)) { const im = new Image(); im.decoding = 'async'; im.src = a.logo_url; } });
+
 export function useApps() {
-  const [apps, setApps] = useState(null);
+  const [apps, setApps] = useState(readCache);
   const [err, setErr] = useState('');
   useEffect(() => {
-    supabase.from('apps_view').select('*').order('sort').order('name').then(({ data, error }) => { if (error) setErr(error.message); setApps(data || []); });
-  }, []);
+    if (apps) prefetch(apps);
+    supabase.from('apps_view').select('*').order('sort').order('name').then(({ data, error }) => {
+      if (error) { setErr(error.message); if (!apps) setApps([]); return; }
+      const list = data || [];
+      setApps(list); prefetch(list);
+      try { localStorage.setItem(CK, JSON.stringify(list)); } catch (e) { /* storage blocked */ }
+    });
+  }, []); // eslint-disable-line
   return { apps, err };
 }
 const Loading = () => <div className="stack">{[0, 1, 2, 3].map((i) => <Skeleton key={i} h={88} r={18} />)}</div>;

@@ -9,7 +9,7 @@ export function AppIcon({ app, size = 64 }) {
   const [badUrl, setBadUrl] = useState('');
   const st = { width: size, height: size, borderRadius: size * 0.23, fontSize: size * 0.44 };
   return app.logo_url && badUrl !== app.logo_url && /^(https:\/\/|\/logos\/)/i.test(app.logo_url)
-    ? <img className="appicon" src={app.logo_url} alt="" style={st} loading="lazy" onError={() => setBadUrl(app.logo_url)} />
+    ? <img className="appicon" src={app.logo_url} alt="" style={st} decoding="async" onError={() => setBadUrl(app.logo_url)} />
     : <span className="appicon ph" style={{ ...st, background: grad(app.name) }}>{app.name[0]}</span>;
 }
 export function Stars({ value = 0, size = 16, onChange }) {
