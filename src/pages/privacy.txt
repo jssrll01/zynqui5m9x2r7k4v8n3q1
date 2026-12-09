@@ -1,0 +1,640 @@
+ZYNQUI APP STORE
+PRIVACY POLICY (DETAILED EDITION)
+================================================================
+
+Effective date: September 20, 2026
+Last updated: December 10, 2026
+
+TABLE OF CONTENTS
+----------------------------------------------------------------
+ 1. Introduction and Purpose of This Policy
+ 2. Scope: Which Services This Policy Covers
+ 3. Definitions
+ 4. Our Privacy Principles
+ 5. Information You Provide Directly
+ 6. Account and Login Credentials
+ 7. Payment and Billing Information
+ 8. Information From Third Parties
+ 9. User-Generated Content
+10. Sensitive Data
+11. Purposes for Each Type of Data
+12. Activity Logs and Account Records
+13. Marketing and Promotional Communication
+14. Fraud Prevention and Security
+15. Service Providers
+16. How We Handle and Store Users' Data
+17. Data Retention
+18. Your Rights (Access, Report, Delete, Unsubscribe)
+19. How to Submit a Request: Step by Step
+20. Response Timeframes and Escalation
+21. Non-Discrimination for Exercising Rights (CCPA)
+22. Children's Privacy
+23. International Use of the Services
+24. Your Responsibilities as a User
+25. Security Tips for Users
+26. Notice of Policy Changes
+27. Frequently Asked Questions
+28. Glossary
+29. Contact Information
+30. Acknowledgment
+
+
+1. INTRODUCTION AND PURPOSE OF THIS POLICY
+----------------------------------------------------------------
+
+Welcome to ZYNQUI APP STORE. We respect your privacy and want you to understand clearly what information we handle, why we handle it, and what choices and rights you have.
+
+This Privacy Policy is written to be read by ordinary users, not only by lawyers. Where possible we use plain language and short explanations. The purpose of this document is to:
+
+  (a) describe what information ZYNQUI collects when you use our Services;
+  (b) explain why that information is needed;
+  (c) explain what ZYNQUI does and does not do with that information;
+  (d) describe the security measures that protect your information;
+  (e) explain your rights and how to exercise them; and
+  (f) tell you how we will notify you when this policy changes.
+
+By creating an account, signing in, or otherwise using the Services, you confirm that you have read and understood this policy. If you do not agree with any part of it, you should stop using the Services and may request deletion of your account as described in Sections 18 and 19.
+
+
+2. SCOPE: WHICH SERVICES THIS POLICY COVERS
+----------------------------------------------------------------
+
+This policy applies to all ZYNQUI web apps. This includes:
+
+  - the ZYNQUI App Store itself, which is the place where ZYNQUI web apps are offered;
+  - XMarket and every other web app offered by ZYNQUI;
+  - any related service, page, feature, notice or support channel that ZYNQUI operates in connection with those web apps; and
+  - any new web app that ZYNQUI adds to the ZYNQUI App Store in the future, unless that app has its own separate policy that says otherwise.
+
+A single ZYNQUI account, protected by your email and password, gives you access to the ZYNQUI Services. Because the Services are offered by the same operator and use the same approach to your data, this one policy covers all of them.
+
+This policy does not apply to websites, apps or services operated by other companies, even if they are mentioned in or linked from ZYNQUI. For example, your own payment provider (see Section 7) has its own privacy policy that governs how it handles your payment information.
+
+
+3. DEFINITIONS
+----------------------------------------------------------------
+
+To avoid confusion, these terms are used in this policy as follows.
+
+  "ZYNQUI", "we", "us", "our"
+    ZYNQUI APP STORE and its operator, including the support centers and developer who run the Services.
+
+  "Services"
+    The ZYNQUI App Store and all ZYNQUI web apps and related services, including XMarket.
+
+  "You", "user"
+    Any person who creates an account with, accesses, or uses the Services.
+
+  "Personal information"
+    Information that identifies you or can reasonably be linked to you, such as your name, phone number and email address.
+
+  "Account"
+    The record that ZYNQUI keeps so that you can sign in and use the Services, created with your email address and password.
+
+  "Credentials"
+    Your email address and password, used together to sign in.
+
+  "Logs"
+    Records of activity inside the ZYNQUI Services that ZYNQUI keeps within its own systems (see Section 12).
+
+  "User-generated content"
+    Reviews, messages, uploads and similar material that you submit through the Services.
+
+  "Service provider"
+    A company that helps ZYNQUI run, deliver or protect the Services, such as Cloudflare.
+
+  "Support center"
+    The ZYNQUI team and channels that receive and answer your requests, reports and questions.
+
+  "Sensitive data"
+    Particularly private categories of information, such as health, biometric, government ID or precise location data (see Section 10).
+
+
+4. OUR PRIVACY PRINCIPLES
+----------------------------------------------------------------
+
+These principles guide how ZYNQUI designs its Services.
+
+  1. Minimal collection. We ask only for the information that is needed to create and secure your account and run the Services.
+
+  2. Purpose limitation. We use your information for the purposes explained in this policy and keep it inside the ZYNQUI Services.
+
+  3. No third-party data gathering. We do not collect information about you from third parties.
+
+  4. Password protection. Your password is encrypted so that no one can read it, and it lives only inside the ZYNQUI system.
+
+  5. No sensitive data. We do not collect sensitive data from users.
+
+  6. No payment data handling. Payments happen on your own provider's platform through a QR code, not inside the ZYNQUI Services.
+
+  7. Fairness. You can exercise your rights without being discriminated against.
+
+  8. Transparency. We will tell you by email when this policy changes.
+
+
+5. INFORMATION YOU PROVIDE DIRECTLY
+----------------------------------------------------------------
+
+The information we receive comes from you. When you register for or use ZYNQUI web apps, you provide the following.
+
+5.1 Name
+Your name is used to identify you and your activity within your account and the Services. It helps us tell accounts apart and address you properly in the Services and in communications from us.
+
+5.2 Phone number
+Your phone number is used for account-related purposes and, where applicable, to help our support centers assist you with requests. Please provide a number that you control.
+
+5.3 Email address
+Your email address is the main identifier of your account. It keeps your account record inside the ZYNQUI Services. We also use it to send system notices, including notices of policy changes (see Section 26), and, subject to your right to unsubscribe, promotional messages (see Section 13).
+
+5.4 Password
+You make up your own password. It is entered together with your email address as a security measure. See Section 6 for how it is protected.
+
+5.5 Information in support requests
+When you contact a support center, we receive the content of your message and the details you choose to share, such as the email address of your account and a description of your problem. We use this only to respond to you and to improve the way we handle requests.
+
+5.6 What you should not provide
+You do not need to give us sensitive data (see Section 10). Please do not include such information in messages, reviews, uploads or support requests.
+
+
+6. ACCOUNT AND LOGIN CREDENTIALS
+----------------------------------------------------------------
+
+6.1 How you sign in
+Access to your account, and to the other services offered by ZYNQUI App Store, is through your email address and a made-up password. We use this method deliberately. Because we do not rely on sign-in through other companies' accounts, we are not collecting information about you from those companies.
+
+6.2 What the email is for
+The purpose of asking for your email is to keep your account record inside the ZYNQUI-offered services. It has nothing to do with other third parties outside ZYNQUI.
+
+6.3 What the password is for
+The password you enter together with your email is only a security measure. It has nothing to do with other third parties.
+
+6.4 How your password is protected
+ZYNQUI encrypts users' passwords so that no one can see them. Your password lives only inside the ZYNQUI system and nowhere else. Our staff do not need to know your password to help you, and we will never ask you to tell it to us.
+
+6.5 Keeping your credentials safe
+You are responsible for keeping your credentials confidential. See Sections 24 and 25 for responsibilities and practical tips. If you believe someone has gained access to your account, tell the support center promptly.
+
+
+7. PAYMENT AND BILLING INFORMATION
+----------------------------------------------------------------
+
+7.1 No third-party payment transactions inside ZYNQUI
+All billing and payment take place on the user's own payment provider. No payment transactions from other providers, such as GCash and similar services, happen inside the ZYNQUI Services.
+
+7.2 QR code payments
+When a payment is needed, ZYNQUI Services use a QR code. You scan the QR code with your own payment provider's app and complete the transaction there. This is a secure way to pay because the payment itself is completed in the environment of your own provider, not inside ZYNQUI.
+
+7.3 What this means for your information
+  - We do not collect or store your card numbers.
+  - We do not collect or store your e-wallet logins or PINs.
+  - We do not collect or store your bank account login details.
+  - No payment provider transaction is carried out inside the ZYNQUI Services.
+
+7.4 Your payment provider's policies
+Your own payment provider handles your payment information under its own terms and privacy policy. If you have questions about a payment, such as a receipt, refund or dispute with the provider, you should contact that provider directly.
+
+
+8. INFORMATION FROM THIRD PARTIES
+----------------------------------------------------------------
+
+8.1 No third-party data is gathered
+ZYNQUI does not gather data from third parties. ZYNQUI Services use an email address and a made-up password to protect and access your account inside ZYNQUI and the other services offered by ZYNQUI App Store.
+
+8.2 What this includes
+We do not:
+  - buy personal information from data brokers;
+  - import your profile from advertising networks;
+  - combine your account with information from other companies to build a profile about you; or
+  - collect information about you from other people's accounts or social networks.
+
+8.3 What this does not mean
+This section concerns where we get information about you. It does not stop you from contacting us through social media, nor does it change how service providers help operate our web apps (see Section 15).
+
+
+9. USER-GENERATED CONTENT
+----------------------------------------------------------------
+
+9.1 What counts as user-generated content
+This includes the following material that you submit through the Services:
+  - Reviews that you write about apps or services;
+  - Messages that you send through the Services; and
+  - Uploads that you choose to add.
+
+9.2 How we use it
+We store and display user-generated content as needed for the relevant feature to work. For example, a review is stored so that it can be shown, and a message is stored so that it can be delivered and viewed.
+
+9.3 Visibility
+Some content may be visible to other users, such as a review that you post publicly. Please think carefully before submitting content, and do not include information you do not want others to see.
+
+9.4 Your responsibility for content
+You are responsible for the content you submit. It must not violate the law, infringe someone else's rights, or contain information that is false, abusive or harmful. ZYNQUI may remove content that breaks these rules.
+
+9.5 Removing your content
+You may request deletion of your content or of your whole account (see Sections 18 and 19). Content that other users have already seen cannot be recalled from them.
+
+
+10. SENSITIVE DATA
+----------------------------------------------------------------
+
+10.1 No sensitive data is collected
+ZYNQUI App Store and its related services, such as XMarket and other web apps offered by ZYNQUI, do not collect any sensitive data from users.
+
+10.2 Examples of what we do not ask for
+Examples of sensitive information that we do not ask for include:
+  - government-issued ID numbers;
+  - health or medical information;
+  - biometric data such as fingerprints or face scans;
+  - precise location data;
+  - racial or ethnic origin;
+  - religious or philosophical beliefs;
+  - political opinions or union membership;
+  - information about sexual life or orientation; and
+  - financial account or card credentials.
+
+10.3 If you share it anyway
+If you accidentally include sensitive information in a message, review or upload, please contact the support center and ask for it to be removed.
+
+
+11. PURPOSES FOR EACH TYPE OF DATA
+----------------------------------------------------------------
+
+The table below, written as a list, shows what we use each item for.
+
+EMAIL ADDRESS
+  Purpose: To keep your account record inside the ZYNQUI-offered Services.
+  Not used for: Any purpose involving third parties outside ZYNQUI.
+  Also used for: System notices (such as policy changes) and, subject to your right to unsubscribe, promotions.
+
+PASSWORD
+  Purpose: A security measure, entered together with your email address.
+  How protected: Encrypted, so no one can see it; it lives only inside the ZYNQUI system.
+  Not used for: Any purpose involving third parties.
+
+NAME
+  Purpose: To identify you within your account and the Services.
+
+PHONE NUMBER
+  Purpose: Account-related purposes and support.
+
+USER-GENERATED CONTENT (reviews, messages, uploads)
+  Purpose: To store, display and run the features that you use.
+
+SUPPORT REQUESTS
+  Purpose: To respond to you and resolve your request or report.
+
+LOGS
+  Purpose: To keep users' logs inside the ZYNQUI Services for operation, security and troubleshooting.
+
+We do not use your information for any purpose that is materially different from those above without telling you first.
+
+
+12. ACTIVITY LOGS AND ACCOUNT RECORDS
+----------------------------------------------------------------
+
+12.1 What this means
+ZYNQUI and the other web apps inside the ZYNQUI App Store do nothing with users' data other than keeping users' logs inside the ZYNQUI Services. Logs are records that help the Services work properly and securely.
+
+12.2 Why we keep logs
+Logs are kept so that we can:
+  - maintain your account record;
+  - operate the Services and fix problems;
+  - detect and prevent misuse, fraud or unauthorized access; and
+  - respond to your support requests and reports.
+
+12.3 Where logs live
+Logs are kept inside the ZYNQUI Services. They are not used to build advertising profiles and are not sold.
+
+
+13. MARKETING AND PROMOTIONAL COMMUNICATION
+----------------------------------------------------------------
+
+13.1 How we promote our Services
+ZYNQUI uses the following to promote its Services:
+  - Email;
+  - Social media; and
+  - In-app promotions.
+
+13.2 Email
+We may send you promotional emails about ZYNQUI web apps and features, using the email address of your account.
+
+13.3 Social media
+We may promote our Services on social media. Our posts are public and are not directed at you personally because of data from your account.
+
+13.4 In-app promotions
+We may show promotions for ZYNQUI web apps and features inside ZYNQUI Services.
+
+13.5 Your right to unsubscribe
+You can unsubscribe from promotional communications at any time (see Section 18). You may also unsubscribe from any ZYNQUI web app inside the ZYNQUI App Store.
+
+13.6 Messages that are not marketing
+Even if you unsubscribe from promotions, we may still send you important service messages, such as security alerts, account notices, replies to your support requests and notices of changes to this policy.
+
+
+14. FRAUD PREVENTION AND SECURITY
+----------------------------------------------------------------
+
+14.1 Layered security
+ZYNQUI and the other web apps offered by ZYNQUI are integrated with layers of security measures to keep users' data secure. Layered security means that we do not rely on one protection alone; several protections work together so that if one fails, others remain.
+
+14.2 Examples of protections
+  - Encryption of passwords, so no one can see them.
+  - Keeping passwords only inside the ZYNQUI system.
+  - Protection of our web apps and their traffic through service providers such as Cloudflare.
+  - Limiting access to information to those who need it to operate and support the Services.
+  - Monitoring for unusual or abusive activity.
+
+14.3 Fraud prevention
+We use our security measures and logs to detect and prevent fraud, account takeovers, abuse and other misuse of the Services.
+
+14.4 No guarantee of absolute security
+No online service can promise perfect security. We work hard to protect your information, but we cannot guarantee that unauthorized access will never occur. If we learn of a security problem that affects you, we will take appropriate steps, which may include notifying you at the email address of your account.
+
+
+15. SERVICE PROVIDERS
+----------------------------------------------------------------
+
+15.1 Who they are
+ZYNQUI and the other services it offers use service providers, such as Cloudflare and others, to help run and protect the Services.
+
+15.2 What they do
+Service providers support things such as delivering our web apps to you, protecting them from attacks, and keeping them available and reliable.
+
+15.3 What this means for your information
+In providing their services, such companies may handle technical information needed to deliver and protect the Services, such as connection or network information. We use service providers to operate the Services, and not to sell your information or to advertise other companies' products to you.
+
+15.4 Their own policies
+Service providers have their own privacy policies and practices that apply to their own handling of information. You can read those policies on the providers' own websites.
+
+15.5 Our commitment
+We choose service providers with care and use them for the purposes described in this policy.
+
+
+16. HOW WE HANDLE AND STORE USERS' DATA
+----------------------------------------------------------------
+
+16.1 Data stays inside ZYNQUI
+Your account information, passwords (in encrypted form) and logs are kept inside the ZYNQUI Services.
+
+16.2 No selling
+We do not sell your personal information.
+
+16.3 No unrelated use
+We do nothing with your data other than operating the Services, keeping logs, protecting security, communicating with you and meeting legal obligations.
+
+16.4 Access inside ZYNQUI
+Only people who need access to your information to operate, protect or support the Services should have it.
+
+16.5 Legal requests
+If we are required by law to disclose information, such as under a valid legal order, we may do so to the extent required. We will limit any disclosure to what the law requires.
+
+
+17. DATA RETENTION
+----------------------------------------------------------------
+
+17.1 While your account is active
+We keep your account record, content and logs while your account is active and as long as needed to operate and secure the Services.
+
+17.2 After a deletion request
+When you ask us to delete your account and we have verified the request, we will delete or de-identify your account information.
+
+17.3 Limited records we may keep
+We may keep limited records where necessary to:
+  - prevent fraud and abuse;
+  - protect the security of the Services;
+  - resolve disputes or enforce our terms; or
+  - meet legal obligations.
+
+17.4 Backups
+Information may remain for a short time in secure backups before it is overwritten in the normal course of operations.
+
+
+18. YOUR RIGHTS
+----------------------------------------------------------------
+
+These rights apply to all ZYNQUI web apps inside the ZYNQUI App Store.
+
+18.1 Right to access
+You have the right to access all ZYNQUI web apps inside the ZYNQUI App Store. You may also ask the support center what information is held in your account.
+
+18.2 Right to report
+You have the right to report your experience with any ZYNQUI web app inside the ZYNQUI App Store. This includes problems, complaints, privacy concerns, suspected misuse and general feedback. We want to hear about your experience so that we can improve.
+
+18.3 Right to delete
+You have the right to request deletion of your account in any ZYNQUI web app inside the ZYNQUI App Store. ZYNQUI has a defined and well-managed account deletion request procedure (see Section 19).
+
+18.4 Right to unsubscribe
+You have the right to unsubscribe from any ZYNQUI web app inside the ZYNQUI App Store and from promotional communications.
+
+18.5 Exercising your rights is free of discrimination
+See Section 21.
+
+
+19. HOW TO SUBMIT A REQUEST: STEP BY STEP
+----------------------------------------------------------------
+
+Step 1. Decide what you need.
+  Access, report, deletion, unsubscribe, or a privacy question.
+
+Step 2. Contact a ZYNQUI support center.
+  Submit your request to the ZYNQUI support centers.
+
+Step 3. Provide the details we need.
+  Include the email address of your account and a clear description of your request. For an account deletion request, say which ZYNQUI web app(s) the request concerns.
+
+Step 4. Verify your identity.
+  To protect your account, we may ask you to confirm that you are the owner of the account, for example by writing from the email address registered to it.
+
+Step 5. We process your request.
+  The support center reviews and acts on your request within the timeframes in Section 20.
+
+Step 6. We confirm the outcome.
+  We tell you what was done or, if we cannot do something, why.
+
+Account deletion procedure (summary)
+  1. Send the deletion request from the registered email address.
+  2. The support center verifies the request.
+  3. The account and associated information are deleted or de-identified, apart from the limited records described in Section 17.
+  4. You receive confirmation.
+
+Please note that deleting an account may mean you lose access to ZYNQUI web apps, your content and anything linked to that account.
+
+
+20. RESPONSE TIMEFRAMES AND ESCALATION
+----------------------------------------------------------------
+
+20.1 Normal response time
+Under normal conditions, the support center responds within 24 hours up to 3 days.
+
+20.2 When support centers are busy
+If support centers are busy, a response can take 3 to 7 days.
+
+20.3 When support centers are down
+If help centers are currently down and not answering, the response time will be 7 to 15 days.
+
+20.4 If there is still no response
+If a support center does not respond within the maximum of 15 days, contact the ZYNQUI developer at:
+
+  custodiojessrell07@gmail.com
+
+For faster contact, you can also search for Jessrell Custodio on Facebook.
+
+20.5 Summary of timeframes
+  - Normal: 24 hours to 3 days
+  - Busy: 3 to 7 days
+  - Support centers down: 7 to 15 days
+  - No response after 15 days: contact the developer directly
+
+
+21. NON-DISCRIMINATION FOR EXERCISING RIGHTS (CCPA)
+----------------------------------------------------------------
+
+21.1 Our commitment
+ZYNQUI is not promoting any discrimination and promotes non-discrimination for exercising rights, including under the California Consumer Privacy Act (CCPA). This applies to all web apps offered by ZYNQUI.
+
+21.2 What this means in practice
+If you exercise any of your privacy rights, ZYNQUI will not:
+  - deny you the Services;
+  - charge you a different price or rate because of it;
+  - provide you with a different level or quality of service because of it; or
+  - suggest that you may receive a different price or quality of service because of it.
+
+
+22. CHILDREN'S PRIVACY
+----------------------------------------------------------------
+
+The Services are not directed to young children, and we do not knowingly collect personal information from them. If you are a parent or guardian and believe a child has provided personal information to us, please contact the support center so that we can delete it. Where the law in your location sets a minimum age to use online services, you should not use the Services if you are below it.
+
+
+23. INTERNATIONAL USE OF THE SERVICES
+----------------------------------------------------------------
+
+The Services are web apps that can be reached from many places, and our service providers operate in multiple countries. This means information may be processed in locations different from where you live. Wherever it is handled, we use security measures to protect it, as described in Section 14.
+
+
+24. YOUR RESPONSIBILITIES AS A USER
+----------------------------------------------------------------
+
+To help us protect your information, you agree to:
+  - give accurate information when you create your account;
+  - keep your email address up to date;
+  - keep your password confidential and not share it;
+  - use a password that is hard to guess;
+  - tell the support center promptly if you suspect unauthorized use of your account;
+  - not submit sensitive information or other people's private information without permission;
+  - not use the Services to harm others or break the law; and
+  - read notices that we send to your email address.
+
+
+25. SECURITY TIPS FOR USERS
+----------------------------------------------------------------
+
+  1. Use a long password with letters, numbers and symbols.
+  2. Do not reuse your ZYNQUI password on other websites.
+  3. Never share your password, even with someone who says they are from ZYNQUI. We will never ask for it.
+  4. Sign out when you use a shared or public device.
+  5. Keep your device and browser updated.
+  6. Be careful with links and messages that look like they come from ZYNQUI but ask for your password. If in doubt, contact the support center.
+  7. When paying, scan only QR codes shown inside the official ZYNQUI Services, and complete the payment only in your own provider's app.
+  8. Check your account email regularly for system notices.
+
+
+26. NOTICE OF POLICY CHANGES
+----------------------------------------------------------------
+
+26.1 When we change this policy
+We may update this policy from time to time, for example when we add features, change our practices or respond to legal requirements.
+
+26.2 How we notify you
+ZYNQUI notifies its users of policy changes at the user's email address by sending them a system notice.
+
+26.3 Last updated date
+The "Last updated" date at the top of this policy shows when it was most recently revised.
+
+26.4 Continued use
+If you keep using the Services after a change takes effect, that means you accept the updated policy. If you do not agree to a change, you may stop using the Services and request deletion of your account.
+
+
+27. FREQUENTLY ASKED QUESTIONS
+----------------------------------------------------------------
+
+Q: Does ZYNQUI see my password?
+A: No. Your password is encrypted so that no one can see it, and it lives only inside the ZYNQUI system.
+
+Q: Does ZYNQUI share my email with other companies?
+A: Your email is used to keep your account record inside the ZYNQUI Services. It is not used for purposes involving third parties outside ZYNQUI, and we do not sell it.
+
+Q: Does ZYNQUI collect my card or e-wallet details?
+A: No. Payments are completed on your own provider through a QR code. No payment provider transaction happens inside ZYNQUI Services.
+
+Q: Does ZYNQUI collect data about me from other companies?
+A: No. We do not gather data from third parties.
+
+Q: Does ZYNQUI collect sensitive data?
+A: No.
+
+Q: What does ZYNQUI do with my data?
+A: It keeps your account record and logs inside the ZYNQUI Services to operate and protect them.
+
+Q: Why does ZYNQUI use Cloudflare or similar providers?
+A: Service providers help us deliver and protect our web apps.
+
+Q: Can I delete my account?
+A: Yes. Send a deletion request to the support center (see Sections 18 and 19).
+
+Q: How long will a response take?
+A: Usually 24 hours to 3 days; up to 3 to 7 days when busy; and 7 to 15 days if the support centers are down.
+
+Q: What if nobody answers me?
+A: After 15 days, contact the developer at custodiojessrell07@gmail.com or search for Jessrell Custodio on Facebook.
+
+Q: How can I stop promotional emails?
+A: Unsubscribe from the promotional communications, or ask the support center to do it.
+
+Q: Will I be treated differently if I use my rights?
+A: No. See Section 21.
+
+Q: How will I know if this policy changes?
+A: We send a system notice to your account email.
+
+
+28. GLOSSARY
+----------------------------------------------------------------
+
+Encryption
+  A way of scrambling information so that it cannot be read without the proper key.
+
+Layered security
+  Using several protections together so that no single failure exposes your data.
+
+QR code
+  A square barcode that you scan with a phone camera; here it is used to start payment in your own provider's app.
+
+Service provider
+  A company that helps ZYNQUI run or protect the Services.
+
+CCPA
+  The California Consumer Privacy Act, a law giving California residents privacy rights, including the right not to be discriminated against for exercising them.
+
+Log
+  A record of activity inside a system, kept for operation and security.
+
+
+29. CONTACT INFORMATION
+----------------------------------------------------------------
+
+For any question, request or report about this Privacy Policy, contact the ZYNQUI support centers.
+
+If a support center does not respond within 15 days, contact the ZYNQUI developer:
+
+  Name: Jessrell Custodio
+  Email: custodiojessrell07@gmail.com
+  Facebook: search for "Jessrell Custodio"
+
+
+30. ACKNOWLEDGMENT
+----------------------------------------------------------------
+
+By using the ZYNQUI App Store and its web apps, you acknowledge that you have read and understood this Privacy Policy and that you understand how your information is handled.
+
+================================================================
+END OF PRIVACY POLICY

@@ -11,6 +11,7 @@ import Support from './pages/Support';
 import { Auth, Account } from './pages/Auth';
 import { MyReviews, MyTickets } from './pages/AccountPages';
 import { About, Privacy, Terms } from './pages/Info';
+import PrivacyPolicy from './pages/PrivacyPolicy.jsx';
 
 function Shell() {
   const nav = useNavigate();
@@ -40,7 +41,7 @@ function Shell() {
           <Route path="/account/reviews" element={user ? <MyReviews /> : <Navigate to="/login" />} />
           <Route path="/account/tickets" element={user ? <MyTickets /> : <Navigate to="/login" />} />
           <Route path="/about" element={<About />} />
-          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="*" element={<Empty title="Page not found"><Link className="btn primary" to="/">Back to the store</Link></Empty>} />
         </Routes>
