@@ -1,130 +1,84 @@
-import { useEffect, useMemo, useState, memo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowRight, Sparkles, Megaphone } from 'lucide-react';
+import { Sparkles, SearchX } from 'lucide-react';
 import { supabase } from '../supabase';
-import { fetchNews } from '../news';
-import { AppIcon, Stars, Chip, EmptyState, ErrorState, AppCardSkel, Skel, ratingOf, tagline, fmtDate } from '../kit';
+import { AppRow, Empty, Skeleton } from '../ui';
+import { clean, when } from '../lib';
 
-let cache = null;
+const CK = 'zq_apps_v1';
+const readCache = () => { try { const j = JSON.parse(localStorage.getItem(CK) || 'null'); return Array.isArray(j) ? j : null; } catch (e) { return null; } };
+const prefetch = (list) => list.forEach((a) => { if (a.logo_url && /^(https:\/\/|\/logos\/|\/icons\/)/i.test(a.logo_url)) { const im = new Image(); im.decoding = 'async'; im.src = a.logo_url; } });
+
 export function useApps() {
-  const [apps, setApps] = useState(cache);
-  const [err, setErr] = useState(false);
-  const [n, setN] = useState(0);
+  const [apps, setApps] = useState(readCache);
+  const [err, setErr] = useState('');
   useEffect(() => {
-    let live = true; setErr(false);
+    if (apps) prefetch(apps);
     supabase.from('apps_view').select('*').order('sort').order('name').then(({ data, error }) => {
-      if (!live) return;
-      if (error) { if (!cache) setErr(true); return; }
-      cache = data || []; setApps(cache);
+      if (error) { setErr(error.message); if (!apps) setApps([]); return; }
+      const list = data || [];
+      setApps(list); prefetch(list);
+      try { localStorage.setItem(CK, JSON.stringify(list)); } catch (e) { /* storage blocked */ }
     });
-    return () => { live = false; };
-  }, [n]);
-  return { apps, err, retry: () => setN((x) => x + 1) };
+  }, []); // eslint-disable-line
+  return { apps, err };
 }
-
-export const AppCard = memo(function AppCard({ app, i }) {
-  const { avg, count } = ratingOf(app); const tl = tagline(app);
-  return (
-    <Link to={'/app/' + app.slug} className="zq-card zq-stagger" style={{ '--i': Math.min(i, 10) }}>
-      <svg className="zq-bd" aria-hidden="true"><rect pathLength="1" /></svg>
-      <AppIcon app={app} size={64} />
-      <span className="zq-app-body">
-        <b>{app.name}</b>
-        {tl && <span className="zq-app-tag">{tl}</span>}
-        <span className="zq-app-meta"><Stars value={avg} size={14} /><span>{count ? avg.toFixed(1) + ' (' + count + ')' : 'No ratings yet'}</span>{app.version && <span className="zq-dot">v{String(app.version).replace(/^v/i, '')}</span>}</span>
-      </span>
-      <span className="zq-viewchip" aria-hidden="true">View<ArrowRight size={14} /></span>
-    </Link>
-  );
-});
-
-const NewsLinks = ({ list }) => <div>{list.map((x) => <Link key={x.id} to={'/announcements#n-' + encodeURIComponent(x.id)} className="zq-news-link"><b>{x.title}</b>{x.date && <small>{fmtDate(x.date)}</small>}</Link>)}</div>;
-
-function NewsPanel({ news, cls }) {
-  return (
-    <section className={'zq-panel ' + cls}>
-      <h2><Megaphone size={17} aria-hidden="true" />Latest news</h2>
-      {news === null ? <><Skel h={14} /><Skel h={14} w="70%" /></>
-        : news === false ? <p style={{ color: 'var(--muted)' }}>News is unavailable right now.</p>
-          : news.length === 0 ? <p style={{ color: 'var(--muted)' }}>No news yet.</p> : <NewsLinks list={news} />}
-      <Link to="/announcements" className="zq-ul" style={{ fontWeight: 700, color: 'var(--accent-text)' }}>All announcements</Link>
-    </section>
-  );
-}
-
-function Hero({ apps }) {
-  return (
-    <section className="zq-hero2">
-      <span className="c1" aria-hidden="true" /><span className="c2" aria-hidden="true" />
-      <div className="zq-hero2-body">
-        <h1>Every ZYNQUI app.<br />One store.</h1>
-        <p>Open, install and review the web apps built by ZYNQUI.</p>
-        <span className="zq-hero2-pill"><Sparkles size={16} aria-hidden="true" />{apps ? apps.length + (apps.length === 1 ? ' app' : ' apps') + ' available' : 'Loading apps'}</span>
-      </div>
-    </section>
-  );
-}
+const Loading = () => <div className="stack">{[0, 1, 2, 3].map((i) => <Skeleton key={i} h={88} r={18} />)}</div>;
 
 export default function Store() {
-  const { apps, err, retry } = useApps();
-  const [news, setNews] = useState(null);
-  const [cat, setCat] = useState('');
-  useEffect(() => {
-    let live = true;
-    fetchNews().then((l) => { if (live) setNews(l.slice(0, 3)); }).catch(() => { if (live) setNews(false); });
-    return () => { live = false; };
-  }, []);
-  const cats = useMemo(() => [...new Set((apps || []).map((a) => a.category).filter((c) => typeof c === 'string' && c))], [apps]);
-  const list = useMemo(() => (apps || []).filter((a) => !cat || a.category === cat), [apps, cat]);
+  const { apps, err } = useApps();
+  const [cat, setCat] = useState('All');
+  const cats = useMemo(() => ['All', ...new Set((apps || []).map((a) => a.category))], [apps]);
+  const list = (apps || []).filter((a) => cat === 'All' || a.category === cat);
   return (
-    <div className="zq-scope">
-      <Hero apps={apps} />
-      <div className="zq-store">
-        <aside className="zq-rail" aria-label="Filters">
-          {cats.length > 0 && <div className="zq-rail-group"><span className="zq-h">Category</span>
-            <div className="zq-chips"><Chip on={!cat} onClick={() => setCat('')}>All</Chip>{cats.map((c) => <Chip key={c} on={cat === c} onClick={() => setCat(c)}>{c}</Chip>)}</div></div>}
-          <NewsPanel news={news} cls="zq-news-d" />
-        </aside>
-        <div className="zq-main-col">
-          <div className="zq-sec-head"><h2>All apps</h2>{apps && <span>{list.length} {list.length === 1 ? 'app' : 'apps'}</span>}</div>
-          {err && !apps ? <ErrorState title="Could not load apps" text="Check your connection and try again." onRetry={retry} />
-            : !apps ? <div className="zq-grid wide" aria-busy="true" aria-label="Loading apps">{[0, 1, 2, 3, 4, 5].map((i) => <AppCardSkel key={i} />)}</div>
-              : list.length === 0 ? <EmptyState title="No apps here yet" text="Try another category." />
-                : <div className="zq-grid wide">{list.map((a, i) => <AppCard key={a.id} app={a} i={i} />)}</div>}
-          <NewsPanel news={news} cls="zq-news-m" />
-        </div>
-      </div>
-    </div>
+    <>
+      <section className="hero"><span className="blob b1" /><span className="blob b2" />
+        <h1>Every ZYNQUI app.<br />One store.</h1>
+        <p>Open, install and review the web apps built by ZYNQUI.</p>
+        {apps && <span className="pill"><Sparkles size={14} />{apps.length} apps available</span>}
+      </section>
+      {err && <div className="notice bad">{err}</div>}
+      {apps === null ? <Loading /> : (
+        <>
+          <h2 className="sec">All apps</h2>
+          <div className="chips">{cats.map((c) => <button key={c} className={'chip' + (cat === c ? ' on' : '')} onClick={() => setCat(c)}>{c}</button>)}</div>
+          {list.length === 0 ? <Empty icon={SearchX} title="No apps here yet" /> : <div className="stack">{list.map((a, i) => <AppRow key={a.id} app={a} i={i} />)}</div>}
+        </>
+      )}
+    </>
   );
 }
 
 export function SearchPage() {
-  const [sp] = useSearchParams();
-  const q = (sp.get('q') || '').trim();
-  const { apps, err, retry } = useApps();
+  const [sp, setSp] = useSearchParams();
+  const q = sp.get('q') || '';
+  const { apps } = useApps();
   const [news, setNews] = useState(null);
   useEffect(() => {
-    let live = true; setNews(null);
-    if (!q) { setNews([]); return undefined; }
-    const s = q.toLowerCase();
-    fetchNews().then((l) => { if (live) setNews(l.filter((x) => (x.title + ' ' + x.body).toLowerCase().includes(s)).slice(0, 20)); }).catch(() => { if (live) setNews([]); });
-    return () => { live = false; };
+    const t = clean(q);
+    if (t.length < 2) { setNews([]); return undefined; }
+    let live = true;
+    const h = setTimeout(async () => {
+      const { data } = await supabase.from('announcements').select('id,title,published_at').eq('is_published', true).lte('published_at', new Date().toISOString())
+        .or('title.ilike.%' + t + '%,body.ilike.%' + t + '%').order('published_at', { ascending: false }).limit(10);
+      if (live) setNews(data || []);
+    }, 250);
+    return () => { live = false; clearTimeout(h); };
   }, [q]);
-  const hits = useMemo(() => { const s = q.toLowerCase(); return s ? (apps || []).filter((a) => (a.name + ' ' + tagline(a)).toLowerCase().includes(s)) : []; }, [apps, q]);
+  const t = q.trim().toLowerCase();
+  const hits = (apps || []).filter((a) => t && (a.name + ' ' + (a.tagline || '') + ' ' + a.description + ' ' + a.category).toLowerCase().includes(t));
   return (
-    <div className="zq-scope zq-detail">
-      <div className="zq-page-head"><h1>{q ? 'Results for "' + q + '"' : 'Search'}</h1><p>{q ? 'Apps and news matching your search.' : 'Type in the search box to find apps and news.'}</p></div>
-      {!q ? <EmptyState title="Nothing to search yet" text="Use the search box at the top." />
-        : err && !apps ? <ErrorState title="Could not search" onRetry={retry} />
-          : !apps ? <div className="zq-grid" aria-busy="true">{[0, 1, 2].map((i) => <AppCardSkel key={i} />)}</div>
-            : (
-              <>
-                <div className="zq-sec-head"><h2>Apps</h2><span>{hits.length}</span></div>
-                {hits.length ? <div className="zq-grid wide">{hits.map((a, i) => <AppCard key={a.id} app={a} i={i} />)}</div> : <EmptyState title="No apps match" text="Try a shorter or different word." />}
-                <div className="zq-sec-head"><h2>News</h2><span>{news ? news.length : ''}</span></div>
-                {news === null ? <Skel h={64} r={20} /> : news.length ? <div className="zq-panel"><NewsLinks list={news} /></div> : <EmptyState title="No news matches" />}
-              </>
-            )}
-    </div>
+    <>
+      <h1 className="h1">Search</h1>
+      <div className="search wide"><input autoFocus value={q} onChange={(e) => setSp({ q: e.target.value }, { replace: true })} placeholder="Search apps and news" aria-label="Search" /></div>
+      {t.length < 2 ? <Empty icon={SearchX} title="Type at least 2 letters" /> : apps === null ? <Loading /> : (
+        <>
+          <h2 className="sec">Apps ({hits.length})</h2>
+          {hits.length ? <div className="stack">{hits.map((a, i) => <AppRow key={a.id} app={a} i={i} />)}</div> : <Empty title="No apps match" />}
+          <h2 className="sec">Announcements ({news ? news.length : 0})</h2>
+          {news && news.length ? <div className="stack">{news.map((n) => <Link key={n.id} className="card note lift" to="/announcements"><b>{n.title}</b><small>{when(n.published_at)}</small></Link>)}</div> : <Empty title="No announcements match" />}
+        </>
+      )}
+    </>
   );
 }
