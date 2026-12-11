@@ -4,7 +4,7 @@ import { LayoutGrid, Megaphone, LifeBuoy, User, Search, ShoppingBag } from 'luci
 import { AuthProvider, useAuth } from './auth';
 import { ToastProvider } from './ui';
 import { configured } from './supabase';
-import { Toasts, ThemeToggle, MotionToggle, OfflineBanner, EmptyState, ErrorState, Signature, Reveal, PageSkeleton } from './kit';
+import { Toasts, OfflineBanner, EmptyState, ErrorState, PageSkeleton, applyTheme } from './kit';
 
 const Store = lazy(() => import('./pages/Store'));
 const SearchPage = lazy(() => import('./pages/Store').then((m) => ({ default: m.SearchPage })));
@@ -21,6 +21,7 @@ const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy.jsx'));
 
 const ORD = (p) => (p === '/' || p.startsWith('/app/') || p.startsWith('/search') ? 0 : p.startsWith('/announcements') ? 1 : p.startsWith('/support') ? 2 : /^\/(account|login|register)/.test(p) ? 3 : 4);
 const DEP = (p) => p.split('/').filter(Boolean).length;
+const TAB_ROOTS = ['/', '/announcements', '/support', '/account', '/login'];
 
 class Boundary extends Component {
   state = { e: false };
@@ -39,7 +40,14 @@ function Shell() {
   const prev = useRef({ o: ORD(loc.pathname), d: DEP(loc.pathname) });
   const cur = { o: ORD(loc.pathname), d: DEP(loc.pathname) };
   const dir = cur.o !== prev.current.o ? (cur.o < prev.current.o ? 'back' : 'fwd') : cur.d < prev.current.d ? 'back' : 'fwd';
-  useEffect(() => { prev.current = { o: ORD(loc.pathname), d: DEP(loc.pathname) }; window.scrollTo(0, 0); }, [loc.pathname]);
+  const path = loc.pathname.replace(/\/+$/, '') || '/';
+  const tabsOn = TAB_ROOTS.includes(path);
+  useEffect(() => {
+    applyTheme('system');
+    const mq = matchMedia('(prefers-color-scheme: dark)'); const f = () => applyTheme('system');
+    mq.addEventListener('change', f); return () => mq.removeEventListener('change', f);
+  }, []);
+  useEffect(() => { prev.current = { o: ORD(loc.pathname), d: DEP(loc.pathname) }; if (!loc.hash) window.scrollTo(0, 0); }, [loc.pathname]);
   useEffect(() => { if (loc.pathname === '/search') setQ(new URLSearchParams(loc.search).get('q') || ''); }, [loc.pathname, loc.search]);
   useEffect(() => {
     const k = (e) => {
@@ -48,20 +56,19 @@ function Shell() {
     };
     document.addEventListener('keydown', k); return () => document.removeEventListener('keydown', k);
   }, []);
-  const go = (e) => { e.preventDefault(); if (q.trim()) nav('/search?q=' + encodeURIComponent(q.trim())); };
+  const go = (e) => { e.preventDefault(); if (q.trim()) { nav('/search?q=' + encodeURIComponent(q.trim())); if (sref.current) sref.current.blur(); } };
   const items = [['/', 'Apps', LayoutGrid], ['/announcements', 'News', Megaphone], ['/support', 'Support', LifeBuoy], user ? ['/account', 'Account', User] : ['/login', 'Sign in', User]];
   const idx = cur.o <= 3 ? cur.o : -1;
   return (
-    <div className="zq-shell">
+    <div className={'zq-shell' + (tabsOn ? '' : ' no-tabs')}>
       <a className="zq-skip" href="#main">Skip to content</a>
       <div className="zq-route" key={loc.key} aria-hidden="true" />
-      <OfflineBanner />
       <header className="zq-header"><div className="zq-header-in">
         <Link to="/" className="zq-logo" aria-label="ZYNQUI home"><span className="zq-mark"><ShoppingBag size={19} /></span><b>ZYNQUI</b></Link>
         <nav className="zq-dnav" aria-label="Primary">{items.map(([to, l], i) => <Link key={to} to={to} className={'zq-nl' + (i === idx ? ' on' : '')} aria-current={i === idx ? 'page' : undefined}>{l}</Link>)}</nav>
-        <form className="zq-search" onSubmit={go} role="search"><Search size={17} aria-hidden="true" /><input ref={sref} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search apps and news" aria-label="Search apps and news" /><kbd aria-hidden="true">/</kbd></form>
-        <div className="zq-hr"><ThemeToggle /></div>
+        <form className="zq-search" onSubmit={go} role="search"><Search size={17} aria-hidden="true" /><input ref={sref} type="search" enterKeyHint="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search apps" aria-label="Search apps and news" /><kbd aria-hidden="true">/</kbd></form>
       </div></header>
+      <OfflineBanner />
       <main id="main" className="zq-main" key={loc.pathname} data-dir={dir}>
         <Boundary key={loc.pathname}>
           <Suspense fallback={<PageSkeleton />}>
@@ -85,13 +92,12 @@ function Shell() {
         </Boundary>
       </main>
       <footer className="zq-foot"><div className="zq-foot-in">
-        <div className="zq-foot-l"><Reveal><Signature /></Reveal><span>&copy; 2026 ZYNQUI</span></div>
+        <span>&copy; 2026 ZYNQUI</span>
         <nav className="zq-foot-links" aria-label="Footer"><Link to="/about">About</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></nav>
-        <MotionToggle />
       </div></footer>
-      <nav className="zq-tabs" aria-label="Primary mobile">
+      <nav className={'zq-tabs' + (tabsOn ? '' : ' off')} aria-label="Primary mobile" aria-hidden={tabsOn ? undefined : true}>
         <span className="zq-tab-ind" style={{ transform: 'translate3d(' + Math.max(idx, 0) * 100 + '%,0,0)', opacity: idx < 0 ? 0 : 1 }} aria-hidden="true"><i /></span>
-        {items.map(([to, l, I], i) => <Link key={to} to={to} className={'zq-tab' + (i === idx ? ' on' : '')} aria-current={i === idx ? 'page' : undefined}><I size={21} aria-hidden="true" /><span>{l}</span></Link>)}
+        {items.map(([to, l, I], i) => <Link key={to} to={to} tabIndex={tabsOn ? undefined : -1} className={'zq-tab' + (i === idx ? ' on' : '')} aria-current={i === idx ? 'page' : undefined}><I size={21} aria-hidden="true" /><span>{l}</span></Link>)}
       </nav>
       <Toasts />
     </div>

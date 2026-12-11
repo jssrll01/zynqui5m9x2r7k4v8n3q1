@@ -10,7 +10,7 @@
 <link rel="icon" type="image/svg+xml" href="/icon.svg" />
 <link rel="apple-touch-icon" href="/icon-maskable-512.png" />
 <link rel="preconnect" href="https://clgoazbqgcnzcfljaphp.supabase.co" crossorigin />
-<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('zq:theme')||'system',k=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);d.dataset.theme=k?'dark':'light';d.dataset.motion=localStorage.getItem('zq:motion')==='off'?'off':'system';}catch(e){}})();</script>
+<script>(function(){try{var d=document.documentElement;d.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.motion='system';localStorage.removeItem('zq:theme');localStorage.removeItem('zq:motion');}catch(e){}})();</script>
 <title>ZYNQUI App Store</title>
 </head>
 <body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body>

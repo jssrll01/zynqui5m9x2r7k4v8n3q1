@@ -105,3 +105,12 @@ a.zq-card:hover .zq-viewchip{background:var(--brand-1);color:#fff}
 .zq-split{grid-template-columns:minmax(0,1fr) 380px;align-items:start}
 }
 @media (min-width:1260px){.zq-grid.wide{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.zq-hero2{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--r-4);padding:28px 26px 30px;color:#fff;background:linear-gradient(120deg,#4f46e5 0%,#7c3aed 55%,#a855f7 100%);box-shadow:var(--sh-3)}
+.zq-hero2 .c1,.zq-hero2 .c2{position:absolute;z-index:0;border-radius:50%;background:rgba(255,255,255,.14);pointer-events:none}
+.zq-hero2 .c1{width:150px;height:150px;top:-22px;right:-48px}
+.zq-hero2 .c2{width:92px;height:92px;bottom:-42px;right:44px}
+.zq-hero2-body{position:relative;z-index:1;display:grid;gap:12px;max-width:620px}
+.zq-hero2 h1{margin:0;font-size:clamp(30px,6vw,52px);line-height:1.08;font-weight:800;letter-spacing:-.025em}
+.zq-hero2 p{margin:0;font-size:clamp(15px,2vw,18px);color:rgba(255,255,255,.88)}
+.zq-hero2-pill{display:inline-flex;align-items:center;gap:8px;width:fit-content;margin-top:6px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.18);font-size:14px;font-weight:700}
+@media (min-width:700px){.zq-hero2{padding:48px 44px}.zq-hero2 .c1{width:300px;height:300px;top:-60px;right:-90px}.zq-hero2 .c2{width:180px;height:180px;bottom:-80px;right:120px}}
