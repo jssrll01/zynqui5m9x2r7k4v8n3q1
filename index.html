@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#4f46e5" />
+<meta name="color-scheme" content="light dark" />
 <meta name="description" content="ZYNQUI App Store: discover, open and review every ZYNQUI web app." />
 <link rel="manifest" href="/manifest.webmanifest" />
 <link rel="icon" type="image/svg+xml" href="/icon.svg" />
 <link rel="apple-touch-icon" href="/icon-maskable-512.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<title>ZYNQUI App Store</title>
 <link rel="preconnect" href="https://clgoazbqgcnzcfljaphp.supabase.co" crossorigin />
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('zq:theme')||'system',k=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);d.dataset.theme=k?'dark':'light';d.dataset.motion=localStorage.getItem('zq:motion')==='off'?'off':'system';}catch(e){}})();</script>
+<title>ZYNQUI App Store</title>
 </head>
 <body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body>
 </html>

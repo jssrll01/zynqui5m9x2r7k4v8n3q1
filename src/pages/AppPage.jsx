@@ -1,104 +1,139 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ExternalLink, Flag, SearchX, Trash2 } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useState, memo } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { ExternalLink, Share2, Check, Trash2, ArrowLeft } from 'lucide-react';
 import { supabase } from '../supabase';
 import { useAuth } from '../auth';
-import { AppIcon, Stars, Empty, Skeleton, ReviewItem, useToast } from '../ui';
-import { when, whenFull } from '../lib';
+import { AppIcon, Stars, StarInput, Ring, Btn, Confirm, Reveal, Skel, EmptyState, ErrorState, toast, ratingOf, appUrl, tagline, longText, fmtDate, copyText } from '../kit';
 
-export function ReviewBox({ app, onChange }) {
+const Review = memo(function Review({ r }) {
+  const name = r.username || r.user_name || r.author || r.display_name || 'User';
+  return (
+    <div className="zq-review">
+      {r.avatar_url ? <img className="zq-avatar" src={r.avatar_url} alt="" width="44" height="44" loading="lazy" decoding="async" /> : <span className="zq-avatar" aria-hidden="true">{String(name).slice(0, 1).toUpperCase()}</span>}
+      <div><div className="zq-review-head"><b>{name}</b><Stars value={+r.rating || 0} size={14} /><small>{fmtDate(r.created_at)}</small></div>{r.body && <p>{r.body}</p>}</div>
+    </div>
+  );
+});
+
+export default function AppPage() {
+  const { slug } = useParams();
   const { user } = useAuth();
-  const show = useToast();
-  const loc = useLocation();
-  const uid = user ? user.id : null;
-  const [rows, setRows] = useState(null);
+  const uid = user && user.id;
+  const [app, setApp] = useState(undefined);
+  const [failed, setFailed] = useState(false);
+  const [reviews, setReviews] = useState(null);
   const [mine, setMine] = useState(null);
   const [rating, setRating] = useState(0);
   const [body, setBody] = useState('');
   const [busy, setBusy] = useState(false);
-  const load = useCallback(async () => {
+  const [done, setDone] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [askDel, setAskDel] = useState(false);
+
+  const load = useCallback(() => {
+    setFailed(false);
+    return supabase.from('apps_view').select('*').eq('slug', slug).maybeSingle().then(({ data, error }) => { if (error) { setFailed(true); return; } setApp(data); });
+  }, [slug]);
+  useEffect(() => { setApp(undefined); setReviews(null); load(); }, [load]);
+
+  const loadReviews = useCallback(async () => {
+    if (!app) return;
     const { data } = await supabase.from('reviews_view').select('*').eq('app_id', app.id).order('created_at', { ascending: false }).limit(200);
-    setRows(data || []);
+    setReviews(data || []);
     if (uid) {
       const m = await supabase.from('reviews').select('id,rating,body').eq('app_id', app.id).eq('user_id', uid).maybeSingle();
-      setMine(m.data);
-      setRating(m.data ? m.data.rating : 0);
-      setBody(m.data ? m.data.body : '');
-    }
-  }, [app.id, uid]);
-  useEffect(() => { setRows(null); load(); }, [load]);
-  const save = async (e) => {
-    e.preventDefault();
-    const b = body.trim();
-    if (rating < 1) return show('Pick 1 to 5 stars.', 'error');
-    if (b.length < 3) return show('Write at least 3 characters.', 'error');
-    setBusy(true);
-    const { error } = await supabase.from('reviews').upsert({ user_id: uid, app_id: app.id, rating, body: b }, { onConflict: 'user_id,app_id' });
-    setBusy(false);
-    if (error) return show(error.message, 'error');
-    show(mine ? 'Review updated' : 'Thanks for your review', 'ok');
-    await load(); if (onChange) onChange();
-  };
-  const del = async () => {
-    if (!window.confirm('Delete your review?')) return;
-    const { error } = await supabase.from('reviews').delete().eq('id', mine.id);
-    if (error) return show(error.message, 'error');
-    setMine(null); setRating(0); setBody(''); show('Review deleted', 'ok');
-    await load(); if (onChange) onChange();
-  };
-  const dist = [5, 4, 3, 2, 1].map((n) => (rows || []).filter((r) => r.rating === n).length);
-  const total = (rows || []).length;
-  const avg = total ? (rows.reduce((s, r) => s + r.rating, 0) / total) : 0;
-  return (
-    <section>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}><h2 className="sec">Ratings and reviews</h2><Link to="/support" state={{ app: app.id }} aria-label={'Report a problem with ' + app.name} title="Report a problem" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 36, height: 36, borderRadius: 12, background: '#fff', border: '1px solid #E6EAF0', color: '#475569' }}><Flag size={17} /></Link></div>
-      <div className="card sum">
-        <div className="big"><b>{total ? avg.toFixed(1) : '0.0'}</b><Stars value={avg} size={14} /><small>{total} review{total === 1 ? '' : 's'}</small></div>
-        <div className="bars">{dist.map((c, i) => <div key={i}><span>{5 - i}</span><i><u style={{ width: (total ? (c / total) * 100 : 0) + '%' }} /></i></div>)}</div>
-      </div>
-      {user ? (
-        <form className="card form" onSubmit={save}>
-          <b>{mine ? 'Edit your review' : 'Write a review for ' + app.name}</b>
-          <Stars value={rating} size={30} onChange={setRating} />
-          <textarea value={body} maxLength={1000} rows={4} onChange={(e) => setBody(e.target.value)} placeholder="Tell others what you think" />
-          <small>{body.length}/1000</small>
-          <div className="actions"><button className="btn primary" disabled={busy}>{busy ? 'Saving...' : mine ? 'Update review' : 'Submit review'}</button>
-            {mine && <button type="button" className="btn" onClick={del}><Trash2 size={16} />Delete</button>}</div>
-        </form>
-      ) : <div className="card form"><b>Sign in to write a review</b><Link className="btn primary" to="/login" state={{ from: loc.pathname }}>Sign in</Link></div>}
-      {rows === null ? <Skeleton h={90} /> : rows.length ? <div className="stack">{rows.map((r) => <ReviewItem key={r.id} r={r} />)}</div> : <p className="muted pad">No reviews yet. Be the first.</p>}
-    </section>
-  );
-}
+      setMine(m.data || null); setRating(m.data ? m.data.rating : 0); setBody(m.data ? m.data.body || '' : '');
+    } else setMine(null);
+  }, [app, uid]);
+  useEffect(() => { loadReviews(); }, [loadReviews]);
 
-export default function AppPage() {
-  const { slug } = useParams();
-  const nav = useNavigate();
-  const [app, setApp] = useState(undefined);
-  const [more, setMore] = useState(false);
-  const load = useCallback(() => supabase.from('apps_view').select('*').eq('slug', slug).maybeSingle().then(({ data }) => setApp(data)), [slug]);
-  useEffect(() => { setApp(undefined); load(); }, [load]);
-  if (app === undefined) return <div className="stack"><Skeleton h={110} /><Skeleton h={200} /></div>;
-  if (!app) return <Empty icon={SearchX} title="App not found"><Link className="btn primary" to="/">Back to the store</Link></Empty>;
-  const ok = app.url && /^https:\/\//i.test(app.url);
-  const n = Number(app.rating_avg);
+  const stats = useMemo(() => {
+    const base = ratingOf(app);
+    if (reviews && reviews.length) {
+      const dist = [0, 0, 0, 0, 0]; let sum = 0;
+      reviews.forEach((r) => { const n = Math.min(5, Math.max(1, Math.round(+r.rating || 0))); dist[n - 1]++; sum += +r.rating || 0; });
+      return { avg: sum / reviews.length, count: reviews.length, dist };
+    }
+    return { avg: base.avg, count: base.count, dist: [0, 0, 0, 0, 0] };
+  }, [app, reviews]);
+
+  if (failed) return <div className="zq-scope"><ErrorState title="Could not load this app" text="Check your connection and try again." onRetry={() => { setApp(undefined); load(); }} /></div>;
+  if (app === undefined) return <div className="zq-scope zq-detail" aria-busy="true"><Skel h={190} r={28} /><Skel h={260} r={20} /></div>;
+  if (!app) return <div className="zq-scope"><EmptyState title="App not found" text="It may have been removed or renamed."><Link className="zq-btn primary" to="/">Back to the store</Link></EmptyState></div>;
+
+  const url = appUrl(app); const tl = tagline(app); const about = longText(app);
+  const shots = Array.isArray(app.screenshots) ? app.screenshots.filter((s) => typeof s === 'string') : [];
+  const share = async () => {
+    const data = { title: app.name, text: tl, url: location.href };
+    if (navigator.share) { try { await navigator.share(data); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    if (await copyText(location.href)) { setCopied(true); setTimeout(() => setCopied(false), 1800); toast('Link copied'); } else toast('Could not copy the link', 'err');
+  };
+  const submit = async (e) => {
+    e.preventDefault();
+    if (!rating) { toast('Choose a star rating first', 'err'); return; }
+    setBusy(true);
+    const { error } = await supabase.from('reviews').upsert({ user_id: uid, app_id: app.id, rating, body: body.trim() }, { onConflict: 'user_id,app_id' });
+    setBusy(false);
+    if (error) { toast(error.message || 'Could not save your review', 'err'); return; }
+    setDone(true); setTimeout(() => setDone(false), 1800); toast(mine ? 'Review updated' : 'Review posted');
+    loadReviews(); load();
+  };
+  const remove = async () => {
+    const { error } = await supabase.from('reviews').delete().eq('id', mine.id);
+    if (error) { toast(error.message || 'Could not delete', 'err'); return; }
+    toast('Review deleted'); setRating(0); setBody(''); loadReviews(); load();
+  };
+  const updated = app.updated_at || app.created_at;
+
   return (
-    <>
-      <button type="button" className="btn" onClick={() => (window.history.length > 1 ? nav(-1) : nav('/'))} aria-label="Back" style={{ width: 40, height: 40, padding: 0, marginBottom: 8 }}><ArrowLeft size={20} /></button>
-      <div className="head"><AppIcon app={app} size={96} />
-        <div><h1>{app.name}</h1><span className="muted">{app.developer} · {app.category}</span>
-          <div className="rate"><Stars value={n} size={15} /><small>{app.rating_count ? n.toFixed(1) + ' (' + app.rating_count + ')' : 'No ratings yet'}</small></div></div></div>
-      <div className="actions">{ok ? <a className="btn primary" href={app.url} target="_blank" rel="noopener noreferrer"><ExternalLink size={17} />Open {app.name}</a> : <button className="btn" disabled>Coming soon</button>}</div>
-      <h2 className="sec">About this app</h2>
-      <p className={'desc' + (more ? '' : ' clamp')}>{app.description}</p>
-      <button className="link" onClick={() => setMore(!more)}>{more ? 'Show less' : 'Read more'}</button>
-      <h2 className="sec">App info</h2>
-      <div className="card info">
-        <div><small>Developer</small><b>{app.developer}</b></div><div><small>Version</small><b>{app.version}</b></div>
-        <div><small>Released</small><b>{when(app.released_at)}</b></div><div><small>Latest update</small><b>{whenFull(app.updated_at)}</b></div>
-        <div><small>Category</small><b>{app.category}</b></div>
+    <div className="zq-scope zq-detail">
+      <Link to="/" className="zq-backlink"><ArrowLeft size={16} aria-hidden="true" />All apps</Link>
+      <section className="zq-dhero">
+        <div className="zq-dtop">
+          <AppIcon app={app} size={96} />
+          <div><h1>{app.name}</h1>{tl && <p>{tl}</p>}
+            <div className="zq-meta-row">{typeof app.category === 'string' && app.category && <span className="zq-badge">{app.category}</span>}{app.version && <span className="zq-badge">v{String(app.version).replace(/^v/i, '')}</span>}</div></div>
+        </div>
+        <div className="zq-actions">
+          {url && <a className="zq-btn primary" href={url} target="_blank" rel="noopener noreferrer"><ExternalLink size={17} aria-hidden="true" />Open app</a>}
+          <Btn icon={copied ? Check : Share2} onClick={share}>{copied ? 'Link copied' : 'Share'}</Btn>
+        </div>
+      </section>
+      <div className="zq-dgrid">
+        <div className="zq-detail" style={{ minWidth: 0 }}>
+          {about && <section className="zq-panel"><h2>About</h2><p className="zq-about">{about}</p></section>}
+          {shots.length > 0 && <section className="zq-panel"><h2>Screenshots</h2><div className="zq-shots">{shots.map((s) => <img key={s} src={s} alt={'Screenshot of ' + app.name} loading="lazy" decoding="async" />)}</div></section>}
+          <Reveal as="section" className="zq-panel" id="reviews">
+            <h2>Ratings and reviews</h2>
+            <div className="zq-lr" />
+            {stats.count > 0 && <div className="zq-dist" aria-label="Rating breakdown">{[5, 4, 3, 2, 1].map((n) => <div key={n}><em>{n}</em><span className="track"><i style={{ transform: 'scaleX(' + (stats.count ? stats.dist[n - 1] / stats.count : 0) + ')' }} /></span><em>{stats.dist[n - 1]}</em></div>)}</div>}
+            {uid ? (
+              <form className="zq-form" onSubmit={submit}>
+                <b>{mine ? 'Your review' : 'Write a review'}</b>
+                <StarInput value={rating} onChange={setRating} />
+                <div className="zq-field"><label htmlFor="rv-body">Your thoughts (optional)</label><textarea id="rv-body" className="zq-textarea" value={body} maxLength={1000} onChange={(e) => setBody(e.target.value)} placeholder="What do you like? What could be better?" /></div>
+                <div className="zq-actions"><Btn type="submit" variant="primary" loading={busy} done={done}>{mine ? 'Update review' : 'Post review'}</Btn>
+                  {mine && <Btn icon={Trash2} variant="danger" onClick={() => setAskDel(true)}>Delete</Btn>}</div>
+              </form>
+            ) : <div className="zq-empty" style={{ padding: 'var(--sp-5)' }}><p>Sign in to rate and review this app.</p><Link className="zq-btn primary" to="/login">Sign in</Link></div>}
+            {reviews === null ? <><Skel h={56} r={14} /><Skel h={56} r={14} /></> : reviews.length === 0 ? <p style={{ color: 'var(--muted)' }}>No reviews yet. Be the first.</p> : <div>{reviews.map((r) => <Review key={r.id} r={r} />)}</div>}
+          </Reveal>
+        </div>
+        <aside className="zq-dside">
+          <div className="zq-panel">
+            <div className="zq-summary"><Ring value={stats.avg} size={76} label={stats.count ? stats.avg.toFixed(1) : '-'} />
+              <div><Stars value={stats.avg} size={16} /><b>{stats.count ? stats.count + (stats.count === 1 ? ' rating' : ' ratings') : 'No ratings yet'}</b></div></div>
+            <dl className="zq-info" style={{ margin: 0 }}>
+              {app.version && <div><dt>Version</dt><dd>v{String(app.version).replace(/^v/i, '')}</dd></div>}
+              {typeof app.category === 'string' && app.category && <div><dt>Category</dt><dd>{app.category}</dd></div>}
+              {updated && <div><dt>Updated</dt><dd>{fmtDate(updated)}</dd></div>}
+              <div><dt>Platform</dt><dd>Web app</dd></div>
+            </dl>
+            {url && <a className="zq-btn primary" href={url} target="_blank" rel="noopener noreferrer"><ExternalLink size={17} aria-hidden="true" />Open app</a>}
+          </div>
+        </aside>
       </div>
-      <ReviewBox app={app} onChange={load} />
-    </>
+      <Confirm open={askDel} onClose={() => setAskDel(false)} title="Delete your review" text="This removes your rating and comment for this app." onConfirm={remove} />
+    </div>
   );
 }

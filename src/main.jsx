@@ -1,7 +1,17 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-700.css';
+import '@fontsource/inter/latin-800.css';
 import App from './App';
 import './styles.css';
+import './design/tokens.css';
+import './design/base.css';
+import './design/motion.css';
+import './design/shell.css';
+import './design/kit.css';
+import './design/pages.css';
 import './guard';
 createRoot(document.getElementById('root')).render(<App />);
 if ('serviceWorker' in navigator && import.meta.env.PROD) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
