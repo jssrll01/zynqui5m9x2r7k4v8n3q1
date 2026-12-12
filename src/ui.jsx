@@ -32,10 +32,10 @@ export const Empty = ({ icon: Icon, title, text, children }) => (
 export function AppRow({ app, i = 0 }) {
   const n = Number(app.rating_avg);
   return (
-    <Link to={'/app/' + app.slug} className="row card lift" style={{ '--i': i }}>
-      <AppIcon app={app} size={60} />
+    <Link to={'/app/' + app.slug} className="row lift" style={{ '--i': i }}>
+      <AppIcon app={app} size={58} />
       <div className="row-m"><b>{app.name}</b><span>{app.tagline || app.category}</span>
-        <small><Stars value={n} size={12} /> {app.rating_count ? n.toFixed(1) + ' (' + app.rating_count + ')' : 'No ratings yet'} · {app.version}</small></div>
+        <small>{app.rating_count ? <><i className="rt">{n.toFixed(1)}<Star size={11} fill="currentColor" /></i> · </> : null}{app.category} · {app.version}</small></div>
       <span className="get">View</span>
     </Link>
   );

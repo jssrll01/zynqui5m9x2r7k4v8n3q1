@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Sparkles, SearchX } from 'lucide-react';
+import { SearchX, ChevronRight, Star } from 'lucide-react';
 import { supabase } from '../supabase';
-import { AppRow, Empty, Skeleton } from '../ui';
+import { AppRow, AppIcon, Empty, Skeleton } from '../ui';
 import { clean, when } from '../lib';
 
 const CK = 'zq_apps_v1';
@@ -23,25 +23,45 @@ export function useApps() {
   }, []); // eslint-disable-line
   return { apps, err };
 }
-const Loading = () => <div className="stack">{[0, 1, 2, 3].map((i) => <Skeleton key={i} h={88} r={18} />)}</div>;
+const Loading = () => <><Skeleton h={176} r={28} /><div className="hscroll">{[0, 1, 2, 3].map((i) => <Skeleton key={i} h={120} w={86} r={20} />)}</div><div className="stack">{[0, 1, 2].map((i) => <Skeleton key={i} h={78} r={18} />)}</div></>;
 
+const hue = (i) => 'linear-gradient(135deg,hsl(' + (238 + (i * 17) % 44) + ' 78% 52%),hsl(' + (268 + (i * 13) % 40) + ' 72% 42%))';
+function Rail({ title, list }) {
+  if (!list.length) return null;
+  return (
+    <section>
+      <h2 className="sec rail">{title}<ChevronRight size={20} /></h2>
+      <div className="hscroll">{list.map((a, i) => (
+        <Link key={a.id} to={'/app/' + a.slug} className="tile2" style={{ '--i': i }}>
+          <AppIcon app={a} size={86} /><b>{a.name}</b>
+          <small>{Number(a.rating_count) ? <>{Number(a.rating_avg).toFixed(1)}<Star size={11} fill="currentColor" /></> : a.category}</small>
+        </Link>))}</div>
+    </section>
+  );
+}
 export default function Store() {
   const { apps, err } = useApps();
   const [cat, setCat] = useState('All');
-  const cats = useMemo(() => ['All', ...new Set((apps || []).map((a) => a.category))], [apps]);
-  const list = (apps || []).filter((a) => cat === 'All' || a.category === cat);
+  const all = apps || [];
+  const cats = useMemo(() => ['All', ...new Set(all.map((a) => a.category))], [apps]); // eslint-disable-line
+  const list = all.filter((a) => cat === 'All' || a.category === cat);
+  const fresh = [...all].sort((a, b) => new Date(b.updated_at || 0) - new Date(a.updated_at || 0)).slice(0, 12);
+  const top = all.filter((a) => Number(a.rating_count) > 0).sort((a, b) => Number(b.rating_avg) - Number(a.rating_avg)).slice(0, 12);
   return (
     <>
-      <section className="hero"><span className="blob b1" /><span className="blob b2" />
-        <h1>Every ZYNQUI app.<br />One store.</h1>
-        <p>Open, install and review the web apps built by ZYNQUI.</p>
-        {apps && <span className="pill"><Sparkles size={14} />{apps.length} apps available</span>}
-      </section>
       {err && <div className="notice bad">{err}</div>}
       {apps === null ? <Loading /> : (
         <>
-          <h2 className="sec">All apps</h2>
           <div className="chips">{cats.map((c) => <button key={c} className={'chip' + (cat === c ? ' on' : '')} onClick={() => setCat(c)}>{c}</button>)}</div>
+          {cat === 'All' && all.length > 0 && (
+            <div className="hscroll feats">{all.slice(0, 5).map((a, i) => (
+              <Link key={a.id} to={'/app/' + a.slug} className="feat" style={{ background: hue(i), '--i': i }}>
+                <span className="feat-k">Featured</span><b>{a.name}</b><p>{a.tagline || a.category}</p><span className="feat-go">Get started</span>
+                <span className="feat-ic"><AppIcon app={a} size={84} /></span>
+              </Link>))}</div>
+          )}
+          {cat === 'All' && <><Rail title="Recently updated" list={fresh} /><Rail title="Top rated" list={top} /></>}
+          <h2 className="sec">{cat === 'All' ? 'All apps' : cat}<small className="cnt">{list.length}</small></h2>
           {list.length === 0 ? <Empty icon={SearchX} title="No apps here yet" /> : <div className="stack">{list.map((a, i) => <AppRow key={a.id} app={a} i={i} />)}</div>}
         </>
       )}

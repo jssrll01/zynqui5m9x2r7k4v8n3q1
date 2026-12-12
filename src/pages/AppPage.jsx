@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ExternalLink, Flag, SearchX, Trash2 } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Flag, SearchX, Star, Trash2 } from 'lucide-react';
 import { supabase } from '../supabase';
 import { useAuth } from '../auth';
 import { AppIcon, Stars, Empty, Skeleton, ReviewItem, useToast } from '../ui';
@@ -85,10 +85,14 @@ export default function AppPage() {
   return (
     <>
       <button type="button" className="btn" onClick={() => (window.history.length > 1 ? nav(-1) : nav('/'))} aria-label="Back" style={{ width: 40, height: 40, padding: 0, marginBottom: 8 }}><ArrowLeft size={20} /></button>
-      <div className="head"><AppIcon app={app} size={96} />
-        <div><h1>{app.name}</h1><span className="muted">{app.developer} · {app.category}</span>
-          <div className="rate"><Stars value={n} size={15} /><small>{app.rating_count ? n.toFixed(1) + ' (' + app.rating_count + ')' : 'No ratings yet'}</small></div></div></div>
-      <div className="actions">{ok ? <a className="btn primary" href={app.url} target="_blank" rel="noopener noreferrer"><ExternalLink size={17} />Open {app.name}</a> : <button className="btn" disabled>Coming soon</button>}</div>
+      <div className="head pl"><AppIcon app={app} size={92} />
+        <div className="head-m"><h1>{app.name}</h1><b className="dev">{app.developer}</b><span className="muted">{app.category}</span></div></div>
+      <div className="stats">
+        <div><b>{app.rating_count ? n.toFixed(1) : '-'}{app.rating_count ? <Star size={13} fill="currentColor" /> : null}</b><small>{app.rating_count ? app.rating_count + ' review' + (app.rating_count === 1 ? '' : 's') : 'No reviews'}</small></div>
+        <div><b>{app.version}</b><small>Version</small></div>
+        <div><b>{app.category}</b><small>Category</small></div>
+      </div>
+      <div className="actions install">{ok ? <a className="btn primary" href={app.url} target="_blank" rel="noopener noreferrer"><ExternalLink size={17} />Open {app.name}</a> : <button className="btn" disabled>Coming soon</button>}</div>
       <h2 className="sec">About this app</h2>
       <p className={'desc' + (more ? '' : ' clamp')}>{app.description}</p>
       <button className="link" onClick={() => setMore(!more)}>{more ? 'Show less' : 'Read more'}</button>
