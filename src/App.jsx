@@ -19,6 +19,7 @@ function Shell() {
   const { user, profile } = useAuth();
   const [q, setQ] = useState('');
   useEffect(() => { window.scrollTo(0, 0); }, [loc.pathname]);
+  useEffect(() => { if (loc.pathname === '/search') setQ(new URLSearchParams(loc.search).get('q') || ''); }, [loc.pathname, loc.search]);
   const go = (e) => { e.preventDefault(); if (q.trim()) nav('/search?q=' + encodeURIComponent(q.trim())); };
   const items = [['/', 'Apps', LayoutGrid], ['/announcements', 'News', Megaphone], ['/support', 'Support', LifeBuoy], user ? ['/account', 'Account', User] : ['/login', 'Sign in', User]];
   return (
@@ -26,7 +27,7 @@ function Shell() {
       <header className="top"><span className="pbar" key={loc.pathname} /><div className="wrap">
         <Link to="/" className="logo"><span className="logo-mark"><ShoppingBag size={18} /></span><b>ZYNQUI</b></Link>
         <nav className="dnav">{items.map(([to, l]) => <NavLink key={to} to={to} end={to === '/'}>{l}</NavLink>)}</nav>
-        <form className="search" onSubmit={go}><Search size={16} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search apps and news" aria-label="Search" /></form>
+        <form className="search" onSubmit={go}><Search size={16} /><input value={q} onChange={(e) => { const v = e.target.value; setQ(v); if (loc.pathname === '/search') nav('/search?q=' + encodeURIComponent(v), { replace: true }); }} placeholder="Search apps and news" aria-label="Search" /></form>
         <Link to={user ? '/account' : '/login'} className="hav" aria-label="Account">{user ? <Avatar name={(profile && profile.username) || String(user.email || '?')} url={profile && profile.avatar_url} size={36} /> : <User size={18} />}</Link>
       </div></header>
       <main className="wrap page" key={loc.pathname}>

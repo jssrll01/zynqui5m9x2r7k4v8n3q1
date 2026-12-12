@@ -45,6 +45,7 @@ export default function Store() {
   const all = apps || [];
   const cats = useMemo(() => ['All', ...new Set(all.map((a) => a.category))], [apps]); // eslint-disable-line
   const list = all.filter((a) => cat === 'All' || a.category === cat);
+  const feat = ['xmarket', 'xentra', 'motionx', 'aftercode', 'tunex'].map((k) => all.find((a) => { const n = a.name.toLowerCase().replace(/[^a-z0-9]/g, ''); return n === k || n.startsWith(k) || a.slug === k; })).filter(Boolean);
   const fresh = [...all].sort((a, b) => new Date(b.updated_at || 0) - new Date(a.updated_at || 0)).slice(0, 12);
   const top = all.filter((a) => Number(a.rating_count) > 0).sort((a, b) => Number(b.rating_avg) - Number(a.rating_avg)).slice(0, 12);
   return (
@@ -53,8 +54,8 @@ export default function Store() {
       {apps === null ? <Loading /> : (
         <>
           <div className="chips">{cats.map((c) => <button key={c} className={'chip' + (cat === c ? ' on' : '')} onClick={() => setCat(c)}>{c}</button>)}</div>
-          {cat === 'All' && all.length > 0 && (
-            <div className="hscroll feats">{all.slice(0, 5).map((a, i) => (
+          {cat === 'All' && feat.length > 0 && (
+            <div className="hscroll feats">{feat.map((a, i) => (
               <Link key={a.id} to={'/app/' + a.slug} className="feat" style={{ background: hue(i), '--i': i }}>
                 <span className="feat-k">Featured</span><b>{a.name}</b><p>{a.tagline || a.category}</p><span className="feat-go">Get started</span>
                 <span className="feat-ic"><AppIcon app={a} size={84} /></span>
@@ -70,7 +71,7 @@ export default function Store() {
 }
 
 export function SearchPage() {
-  const [sp, setSp] = useSearchParams();
+  const [sp] = useSearchParams();
   const q = sp.get('q') || '';
   const { apps } = useApps();
   const [news, setNews] = useState(null);
@@ -90,7 +91,6 @@ export function SearchPage() {
   return (
     <>
       <h1 className="h1">Search</h1>
-      <div className="search wide"><input autoFocus value={q} onChange={(e) => setSp({ q: e.target.value }, { replace: true })} placeholder="Search apps and news" aria-label="Search" /></div>
       {t.length < 2 ? <Empty icon={SearchX} title="Type at least 2 letters" /> : apps === null ? <Loading /> : (
         <>
           <h2 className="sec">Apps ({hits.length})</h2>
