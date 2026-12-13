@@ -46,7 +46,7 @@ export default function Store() {
   const cats = useMemo(() => ['All', ...new Set(all.map((a) => a.category))], [apps]); // eslint-disable-line
   const list = all.filter((a) => cat === 'All' || a.category === cat);
   const feat = ['xmarket', 'xentra', 'motionx', 'aftercode', 'tunex'].map((k) => all.find((a) => { const n = a.name.toLowerCase().replace(/[^a-z0-9]/g, ''); return n === k || n.startsWith(k) || a.slug === k; })).filter(Boolean);
-  const fresh = [...all].sort((a, b) => new Date(b.updated_at || 0) - new Date(a.updated_at || 0)).slice(0, 12);
+  const fresh = [...all].sort((a, b) => (new Date(b.updated_at || 0).getTime() - new Date(a.updated_at || 0).getTime()) || String(a.name).localeCompare(String(b.name))).slice(0, 10);
   const top = all.filter((a) => Number(a.rating_count) > 0).sort((a, b) => Number(b.rating_avg) - Number(a.rating_avg)).slice(0, 12);
   return (
     <>
